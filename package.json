@@ -1,0 +1,23 @@
+{
+  "name": "saathi",
+  "version": "1.6.3",
+  "description": "Voice-first AI companion for elderly people in India (Kannada, Hindi, Tamil, Telugu, English)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/api.test.js test/providers.test.js test/gemini.test.js test/openai.test.js test/personalvoice.test.js test/personalvoice-eleven.test.js",
+    "test:browser": "python3 test/browser_e2e.py && python3 test/browser_login.py && python3 test/browser_dashboard.py && python3 test/browser_errors.py && python3 test/browser_personalvoice.py",
+    "check": "node --disable-warning=ExperimentalWarning scripts/check-providers.js",
+    "reset-pin": "node --disable-warning=ExperimentalWarning scripts/reset-pin.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3",
+    "multer": "^2.5.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.5"
+  }
+}
