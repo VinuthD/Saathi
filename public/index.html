@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Saathi — your AI companion</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Landing / login. Browsers only allow sound after a first tap, so this screen always comes first. -->
+  <div class="bg-blobs" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+  <section id="landing" class="landing" aria-label="Log in">
+    <div class="bg-blobs" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+    <div class="landing-top">
+      <span id="micPill" class="pill mic-pill off" role="status"><span class="dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.59a6 6 0 0 0 5-5.91Z"/></svg><span id="micPillText"></span></span>
+      <label class="pill lang-pill"><span class="sr">Language</span>
+        <select id="langSel" aria-label="Language">
+          <option value="en">EN</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिंदी</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="landing-grid">
+      <div class="orb-col">
+        <div class="orb-stage">
+          <span class="orbit o1" aria-hidden="true"><i></i></span><span class="orbit o2" aria-hidden="true"><i></i></span>
+          <span class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <button id="lgOrb" class="orb" aria-hidden="true" tabindex="-1"><span class="orb-shimmer"></span><span class="orb-wave w1"></span><span class="orb-wave w2"></span><span class="orb-gloss"></span></button>
+        </div>
+      </div>
+      <div class="landing-divider" aria-hidden="true"></div>
+      <div class="landing-content">
+        <h1 class="lg-hello rise" style="--d:0s"><span id="lgHello"></span> <span class="hand" aria-hidden="true">👋</span></h1>
+        <p id="lgSub" class="lg-sub rise" style="--d:.12s"></p>
+        <p id="lgText" class="lg-text rise" style="--d:.24s"></p>
+
+        <button id="lgBtn" class="lg-btn rise" style="--d:.36s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.59a6 6 0 0 0 5-5.91Z"/></svg><span id="lgBtnText"></span></button>
+        <p id="lgHint" class="lg-hint rise" style="--d:.48s"></p>
+        <button id="lgSwitch" class="lg-link" hidden></button>
+
+        <div id="lgFlow" class="lg-flow" hidden>
+          <p id="lgPrompt" class="lg-prompt" aria-live="polite"></p>
+          <label class="lg-input-row" for="lgInput">
+            <span id="lgDispLabel" class="lg-disp-label"></span>
+            <input id="lgInput" class="lg-input" type="tel" inputmode="numeric" autocomplete="off" enterkeyhint="done">
+            <button id="lgGo" class="lg-go" type="button" aria-label="Done">→</button>
+          </label>
+          <p id="lgTypeHint" class="lg-small lg-type-hint"></p>
+          <div id="lgYesNo" class="lg-yesno" hidden><button id="lgYes" class="yes"></button><button id="lgNo" class="no"></button></div>
+          <div id="lgPad" class="keypad" hidden>
+            <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+            <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+            <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+            <button data-k="del" class="k-del" aria-label="Delete">⌫</button><button data-k="0">0</button><button data-k="ok" class="k-ok" aria-label="Done">✓</button>
+          </div>
+          <div class="lg-flow-links">
+            <button id="lgSpeak" class="lg-link" hidden>🎤</button>
+            <button id="lgForgot" class="lg-link" hidden></button>
+            <button id="lgCancel" class="lg-link"></button>
+          </div>
+          <p id="lgForgotHelp" class="lg-small" hidden></p>
+        </div>
+
+        <div id="wave" class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="shell" class="shell" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-orb" aria-hidden="true"></span>Saathi</div>
+      <nav class="nav"><button class="nav-item" data-page="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="nav_home"></span></button><button class="nav-item" data-page="conversations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"/></svg><span data-i18n="nav_conversations"></span></button><button class="nav-item" data-page="voices"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16.5 4.5a4 4 0 0 1 0 7M19 2.5a7 7 0 0 1 0 11"/></svg><span data-i18n="nav_voices"></span></button><button class="nav-item" data-page="memories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg><span data-i18n="nav_memories"></span></button><button class="nav-item" data-page="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-i18n="nav_settings"></span></button></nav>
+      <button id="helpBtn" class="help-card"><span aria-hidden="true">🎧</span><span><b data-i18n="need_help"></b><small data-i18n="help_sub"></small></span></button>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button id="backHome" class="back-btn" hidden>← <span data-i18n="back_home"></span></button>
+        <span class="spacer"></span>
+        <span id="dMicPill" class="pill mic-pill off"><span class="dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.59a6 6 0 0 0 5-5.91Z"/></svg><span id="dMicText"></span></span>
+        <label class="pill lang-pill"><span class="sr">Language</span><select id="dLang"><option value="en">EN</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिंदी</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option></select></label>
+        <button id="avatarBtn" class="avatar" aria-label="Settings"></button>
+      </header>
+      <div id="demo" class="demo" hidden>Demo mode — no AI key configured. Replies are canned examples.</div>
+
+      <!-- HOME -->
+      <section id="page-home" class="page">
+        <div class="home-grid">
+          <div class="orb-col">
+            <div class="orb-stage small">
+              <span class="orbit o1" aria-hidden="true"><i></i></span><span class="orbit o2" aria-hidden="true"><i></i></span>
+              <span class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <button id="homeOrb" class="orb" aria-label="Speak a command"><span class="orb-shimmer"></span><span class="orb-wave w1"></span><span class="orb-wave w2"></span><span class="orb-gloss"></span></button>
+            </div>
+            <p id="orbHint" class="orb-hint" data-i18n="tap_orb"></p>
+          </div>
+          <div class="home-content">
+            <h1 class="h-hello rise" style="--d:0s"><span id="homeHello"></span> <span class="hand" aria-hidden="true">👋</span></h1>
+            <p class="h-sub rise" style="--d:.1s" data-i18n="who_today"></p>
+            <div class="section-head rise" style="--d:.2s">
+              <div><h2 data-i18n="companions"></h2><p data-i18n="companions_sub"></p></div>
+              <button id="addVoiceBtn" class="btn-soft">＋ <span data-i18n="add_voice"></span></button>
+            </div>
+            <div id="profileGrid" class="profile-grid rise" style="--d:.28s"></div>
+            <button id="talkBtn" class="lg-btn talk-btn rise" style="--d:.36s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.59a6 6 0 0 0 5-5.91Z"/></svg><span id="talkBtnText"></span></button>
+            <p id="sayHint" class="say-hint rise" style="--d:.44s"></p>
+            <p id="homePrompt" class="home-prompt" aria-live="polite"></p>
+            <div id="homeChoices" class="home-choices" hidden></div>
+            <div id="homeWave" class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TALK (conversation) -->
+      <section id="page-talk" class="page" hidden>
+        <main class="stage">
+          <div id="talkWith" class="talk-with"></div>
+          <p id="status" class="status" aria-live="polite"></p>
+          <button id="mic" class="mic orb" aria-label="Talk">
+            <span class="orb-shimmer" aria-hidden="true"></span><span class="orb-wave w1" aria-hidden="true"></span><span class="orb-wave w2" aria-hidden="true"></span><span class="orb-gloss" aria-hidden="true"></span>
+            <span id="ring" class="ring" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.59a6 6 0 0 0 5-5.91Z"/></svg>
+          </button>
+          <div id="choices" class="choices" hidden></div>
+          <section class="captions" aria-live="polite">
+            <p id="reply" class="reply"></p>
+            <p id="heard" class="heard"></p>
+          </section>
+          <div id="typeArea" class="type-area">
+            <button id="typeToggle" class="type-toggle" type="button"></button>
+            <form id="typeBar" class="type-bar" hidden autocomplete="off">
+              <input id="typeInput" type="text" enterkeyhint="send" aria-label="Type your answer">
+              <button id="typeSend" type="submit"></button>
+            </form>
+          </div>
+          <a id="callBtn" class="call" hidden href="#"><span aria-hidden="true">📞</span> <span id="callLabel"></span></a>
+          <button id="retry" class="retry" hidden></button>
+        </main>
+      </section>
+
+      <!-- CONVERSATIONS -->
+      <section id="page-conversations" class="page" hidden>
+        <h1 class="page-title" data-i18n="nav_conversations"></h1>
+        <div id="convChips" class="chips"></div>
+        <div id="convList" class="list"></div>
+        <div id="convDetail" class="card transcript" hidden></div>
+      </section>
+
+      <!-- VOICE PROFILES -->
+      <section id="page-voices" class="page" hidden>
+        <div class="section-head"><h1 class="page-title" data-i18n="nav_voices"></h1><span class="head-btns"><button id="personalBtn" class="btn-soft pv-soft">💗 <span data-i18n="make_personal_short"></span></button><button id="addVoiceBtn2" class="btn-soft">＋ <span data-i18n="add_voice"></span></button></span></div>
+        <div id="manageGrid" class="profile-grid manage"></div>
+        <div class="section-head lib-head">
+          <div><h2 data-i18n="voice_library"></h2><p data-i18n="voice_library_sub"></p></div>
+          <label class="for-select"><span data-i18n="choose_voice"></span>: <select id="libFor"></select></label>
+        </div>
+        <div id="libFilter" class="chips"></div>
+        <div id="libGrid" class="voice-grid"></div>
+        <p id="libNote" class="small"></p>
+      </section>
+
+      <!-- MEMORIES -->
+      <section id="page-memories" class="page" hidden>
+        <h1 class="page-title" data-i18n="nav_memories"></h1>
+        <h2 data-i18n="memories_about"></h2>
+        <ul id="factList" class="mem"></ul>
+        <h2 data-i18n="summaries_title"></h2>
+        <ul id="sumList" class="mem"></ul>
+        <button id="forgetAllBtn" class="btn-danger" data-i18n="forget_all"></button>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="page-settings" class="page" hidden>
+        <h1 class="page-title" data-i18n="nav_settings"></h1>
+        <div class="settings">
+          <div class="set-row"><span data-i18n="your_name"></span><form id="nameForm" class="inline-form"><input id="nameInput" type="text" maxlength="40"><button type="submit" data-i18n="save"></button></form></div>
+          <div class="set-row"><span data-i18n="language"></span><div id="setLangs" class="seg"></div></div>
+          <div class="set-row"><span data-i18n="speed"></span><div class="seg"><button data-act="pace" data-v="-0.1">🐢 <span data-i18n="slower"></span></button><output id="paceOut"></output><button data-act="pace" data-v="0.1">🐇 <span data-i18n="faster"></span></button></div></div>
+          <div class="set-row"><span data-i18n="volume"></span><div class="seg"><button data-act="volume" data-v="-0.2">🔉 <span data-i18n="softer"></span></button><output id="volOut"></output><button data-act="volume" data-v="0.2">🔊 <span data-i18n="louder"></span></button></div></div>
+          <div class="set-row"><span data-i18n="listening_mode"></span><div class="seg"><button data-act="listen" data-v="handsfree" data-i18n="auto_listen"></button><button data-act="listen" data-v="tap" data-i18n="tap_listen"></button></div></div>
+          <div class="set-row"><span>⏳</span><div class="seg"><button data-act="patience" data-i18n="more_time"></button><button data-act="type" id="typeSetBtn"></button></div></div>
+          <div class="set-row"><span data-i18n="family_code"></span><div><p id="famHint" class="small"></p><p id="famCode" class="code"></p><button data-act="share" id="shareSetBtn" class="btn-soft"></button></div></div>
+          <div class="set-row"><span></span><button id="logoutBtn2" class="btn-danger"></button></div>
+          <p id="versionNote" class="small"></p>
+        </div>
+      </section>
+    </div>
+
+    <nav class="tabbar"><button class="tab-item" data-page="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="nav_home"></span></button><button class="tab-item" data-page="conversations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"/></svg><span data-i18n="nav_conversations"></span></button><button class="tab-item" data-page="voices"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16.5 4.5a4 4 0 0 1 0 7M19 2.5a7 7 0 0 1 0 11"/></svg><span data-i18n="nav_voices"></span></button><button class="tab-item" data-page="memories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg><span data-i18n="nav_memories"></span></button><button class="tab-item" data-page="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-i18n="nav_settings"></span></button></nav>
+  </div>
+
+  <!-- Add / edit voice companion -->
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="modalClose" class="modal-x" aria-label="Close">✕</button>
+      <h2 id="modalTitle"></h2>
+      <div class="pf-top">
+        <label class="photo-pick"><img id="pfPhotoImg" alt="" hidden><span id="pfPhotoPh">📷</span><input id="pfPhoto" type="file" accept="image/*"><small data-i18n="choose_photo"></small></label>
+        <div class="pf-fields">
+          <label><span data-i18n="name"></span><span class="with-mic"><input id="pfName" type="text" maxlength="40"><button type="button" class="mini-mic" data-fill="pfName" aria-label="Say the name">🎤</button></span></label>
+          <label><span data-i18n="relation"></span><span class="with-mic"><input id="pfRel" type="text" maxlength="40" list="relList"><button type="button" class="mini-mic" data-fill="pfRel" aria-label="Say the relationship">🎤</button></span></label>
+          <datalist id="relList"><option>Son</option><option>Daughter</option><option>Wife</option><option>Husband</option><option>Grandson</option><option>Granddaughter</option><option>Brother</option><option>Sister</option><option>Friend</option><option>AI friend</option></datalist>
+        </div>
+      </div>
+      <button type="button" id="pfPersonalBtn" class="pv-cta"><span class="pv-cta-ic" aria-hidden="true">💗</span><span><b data-i18n="make_personal"></b><small data-i18n="make_personal_sub"></small></span><span aria-hidden="true">›</span></button>
+      <h3 data-i18n="choose_voice"></h3>
+      <div id="pfFilter" class="chips"></div>
+      <div id="pfVoices" class="voice-grid compact"></div>
+      <p class="small" id="pfPersonalHint"></p>
+      <p id="pfMsg" class="small err"></p>
+      <div class="modal-actions"><button id="pfDelete" class="btn-danger" hidden></button><span class="spacer"></span><button id="pfSave" class="lg-btn small-btn"></button></div>
+    </div>
+  </div>
+
+  <!-- Create a personal voice (v1.6) -->
+  <div id="pvModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+    <div class="modal-card pv-card">
+      <button id="pvClose" class="modal-x" aria-label="Close">✕</button>
+      <h2 id="pvTitle"></h2>
+      <div id="pvSteps" class="pv-steps" aria-hidden="true"></div>
+      <div id="pvBody" class="pv-body"></div>
+    </div>
+  </div>
+
+  <div id="helpModal" class="modal" hidden role="dialog" aria-modal="true">
+    <div class="modal-card narrow">
+      <button class="modal-x" data-close="helpModal" aria-label="Close">✕</button>
+      <h2 data-i18n="need_help"></h2>
+      <div id="helpContacts"></div>
+      <a class="em em-red" href="tel:112" data-i18n="emergency"></a>
+      <a class="em" href="tel:14416" data-i18n="tele_manas"></a>
+      <a class="em" href="tel:14567" data-i18n="elderline"></a>
+    </div>
+  </div>
+
+  <section id="emergency" class="emergency" hidden role="alertdialog" aria-label="Emergency help">
+    <div id="emContacts"></div>
+    <a class="em em-red" href="tel:112" id="em112"></a>
+    <a class="em" href="tel:14416" id="emManas"></a>
+    <a class="em" href="tel:14567" id="emElder"></a>
+    <button class="em-close" id="emClose"></button>
+  </section>
+
+  <script src="/i18n.js"></script>
+  <script src="/audio.js"></script>
+  <script src="/app.js"></script>
+  <script src="/personalvoice.js"></script>
+  <script src="/dashboard.js"></script>
+  <script src="/login.js"></script>
+</body>
+</html>

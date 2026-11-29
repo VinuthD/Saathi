@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f3b2c">
+  <title>Saathi — family setup</title>
+  <link rel="icon" href="/icon-192.png">
+  <style>
+    :root { --brand:#1f3b2c; --accent:#e07a2e; --muted:#5b665f; --danger:#b3261e; --bg:#f7f4ee; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: "Noto Sans", system-ui, sans-serif; background: var(--bg); color:#1d2420; font-size:17px; line-height:1.5; }
+    header { background: var(--brand); color:#fff; padding: 1rem 1.2rem; }
+    header h1 { margin:0; font-size:1.3rem; }
+    main { max-width: 760px; margin: 0 auto; padding: 1rem; }
+    section { background:#fff; border-radius:16px; padding:1rem 1.1rem; margin: 0 0 1rem; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+    h2 { font-size:1.15rem; margin:.2rem 0 .6rem; }
+    label { display:block; margin:.5rem 0 .2rem; font-weight:600; }
+    input[type=text], input[type=tel], select, textarea { width:100%; padding:.7rem; font-size:1rem; border:1px solid #c9cfca; border-radius:10px; font-family: inherit; }
+    .check { display:flex; gap:.6rem; align-items:flex-start; font-weight:400; margin:.5rem 0; }
+    .check input { margin-top:.3rem; width:20px; height:20px; }
+    button { font: inherit; padding:.7rem 1.1rem; border-radius:10px; border:0; background: var(--brand); color:#fff; font-weight:700; cursor:pointer; }
+    button.secondary { background:#e8ece9; color: var(--brand); }
+    button.danger { background:#f3e2e0; color: var(--danger); }
+    button.rec { background: var(--danger); }
+    button:disabled { opacity:.45; cursor:not-allowed; }
+    .row { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:.6rem 0; }
+    .muted { color: var(--muted); font-size:.92rem; }
+    .note { background:#fff6e5; border-left: 4px solid var(--accent); padding:.7rem .9rem; border-radius:8px; font-size:.95rem; }
+    .err { color: var(--danger); font-weight:600; }
+    .ok { color: #1e7a3c; font-weight:600; }
+    .statement { background:#f1f5f2; padding:.8rem; border-radius:10px; font-size:1.05rem; }
+    .passage { background:#f1f5f2; padding:.8rem; border-radius:10px; font-size:1.1rem; line-height:1.8; }
+    ul.list { list-style:none; padding:0; margin:.4rem 0; }
+    ul.list li { display:flex; justify-content:space-between; gap:.6rem; align-items:center; padding:.55rem 0; border-bottom:1px solid #eee; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<header><h1>Saathi · Family setup</h1></header>
+<main>
+  <section id="pairBox">
+    <h2>Connect to your family member's Saathi</h2>
+    <p class="muted">On their phone, tap ⚙︎ (top right) and read the 6-digit family code.</p>
+    <label for="code">Family code</label>
+    <input id="code" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 482913">
+    <div class="row"><button id="pairBtn">Connect</button><span id="pairMsg"></span></div>
+  </section>
+
+  <div id="app" hidden>
+    <section>
+      <h2 id="elderTitle">Overview</h2>
+      <p id="elderInfo" class="muted"></p>
+      <div id="alerts"></div>
+      <p class="note">Saathi is an AI companion. It tells your family member that it is an AI, it never pretends to be you, and it is not a replacement for your calls and visits.</p>
+    </section>
+
+    <section>
+      <h2>Phone numbers for calls and emergencies</h2>
+      <p class="muted">When they say "call Ravi", Saathi shows a big green button that calls this number. In an emergency it shows these contacts with 112 and helplines.</p>
+      <ul id="contacts" class="list"></ul>
+      <label for="cName">Name (as they say it, e.g. Ravi)</label><input id="cName" type="text">
+      <label for="cRel">Relation (e.g. son, daughter, neighbour)</label><input id="cRel" type="text">
+      <label for="cPhone">Phone number</label><input id="cPhone" type="tel" placeholder="+91 98450 12345">
+      <label class="check"><input id="cPrimary" type="checkbox"> Main contact</label>
+      <label class="check"><input id="cAlert" type="checkbox"> Message me automatically if they may be in danger (needs SMS/webhook set up on the server)</label>
+      <div class="row"><button id="addContact">Add contact</button><span id="contactMsg"></span></div>
+    </section>
+
+    <section id="pinSec">
+      <h2>Forgotten PIN?</h2>
+      <p class="muted">Set a new 4-digit login PIN for them. Avoid easy PINs like 1234 or 1111.</p>
+      <label for="newPin">New PIN</label><input id="newPin" type="text" inputmode="numeric" maxlength="4" autocomplete="off">
+      <div class="row"><button id="resetPin">Set new PIN</button><span id="pinMsg"></span></div>
+    </section>
+
+    <section>
+      <h2>Tell Saathi something to remember</h2>
+      <p class="muted">e.g. "Grandson Arjun has his exam on 5 December" or "She loves old Rajkumar films".</p>
+      <textarea id="factText" rows="2"></textarea>
+      <div class="row"><button id="addFact">Save note</button><span id="factMsg"></span></div>
+    </section>
+
+    <section id="voiceSec">
+      <h2>Familiar voice (optional)</h2>
+      <p>You can let Saathi speak in a voice that sounds like yours. <b>Only the person whose voice it is may do this, themselves.</b> Saathi will still say that it is an AI, and your family member will be asked whether they want to use the voice.</p>
+      <div id="voiceDisabled" class="note" hidden></div>
+      <ul id="voices" class="list"></ul>
+
+      <div id="voiceFlow">
+        <h2>Step 1 · Who is speaking?</h2>
+        <label for="vOwner">Your name</label><input id="vOwner" type="text">
+        <label for="vRel">You are their…</label><input id="vRel" type="text" placeholder="son / daughter / grandson…">
+
+        <h2>Step 2 · Your permission</h2>
+        <label class="check"><input type="checkbox" data-c="isOwner"> This is my own voice and I am recording it myself.</label>
+        <label class="check"><input type="checkbox" data-c="isAdult"> I am 18 years or older.</label>
+        <label class="check"><input type="checkbox" data-c="consentsToClone"> I agree that a synthetic copy of my voice is created (by the voice service shown above) only for this Saathi companion.</label>
+        <label class="check"><input type="checkbox" data-c="understandsAI"> I understand the companion is an AI and must never pretend to be me.</label>
+        <label class="check"><input type="checkbox" data-c="canWithdraw"> I know I can withdraw permission and delete the voice here at any time.</label>
+
+        <h2>Step 3 · Say your permission out loud</h2>
+        <p class="muted" id="readNote">Read this aloud. The recording is kept as a record of your consent.</p>
+        <div id="phraseLangs" class="row"></div>
+        <p id="statement" class="statement"></p>
+        <div class="row"><button id="recConsent" class="rec">● Record</button><span id="consentInfo" class="muted"></span><audio id="consentPlay" controls hidden></audio></div>
+
+        <h2>Step 4 · Record your voice (2–3 minutes is best)</h2>
+        <p class="muted">Find a quiet room, switch off the fan and TV, hold the phone 20 cm away and speak naturally — the way you talk to them. Read this passage, then just chat about anything.</p>
+        <div class="row"><select id="passLang"><option value="kn">ಕನ್ನಡ</option><option value="hi">हिंदी</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="en">English</option></select></div>
+        <p id="passage" class="passage"></p>
+        <div class="row"><button id="recSample" class="rec">● Record a sample</button><span id="sampleInfo" class="muted"></span></div>
+        <ul id="samples" class="list"></ul>
+        <label for="upload">…or upload existing clear recordings of yourself (mp3, m4a, wav)</label>
+        <input id="upload" type="file" accept="audio/*" multiple>
+
+        <div class="row"><button id="createVoice">Create the voice</button><span id="voiceMsg"></span></div>
+      </div>
+    </section>
+
+    <section id="sharedSec" hidden>
+      <h2>What Saathi remembers (shared by them)</h2>
+      <ul id="facts" class="list"></ul>
+      <h2>Recent conversations</h2>
+      <ul id="summaries" class="list"></ul>
+    </section>
+    <p class="muted" id="privacyNote">Conversation summaries stay private unless your family member chooses to share them from their own settings.</p>
+  </div>
+</main>
+<script src="/i18n.js"></script>
+<script src="/audio.js"></script>
+<script src="/family.js"></script>
+</body>
+</html>
